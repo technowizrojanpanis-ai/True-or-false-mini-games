@@ -1,12 +1,13 @@
 import React from 'react';
+import { CheckIcon, CodeIcon, CoinIcon, GlobeIcon, TrophyIcon, XIcon } from './Icons';
 
 export default function Results({ score, total, coinsEarned, category, level, answeredQuestions, onPlayAgain, onBackHome, coins }) {
   const percentage = Math.round((score / total) * 100);
   const isPass = score >= total * 0.6;
 
   const categoryInfo = {
-    earthFacts: { name: 'Earth Facts', icon: '🌍' },
-    javascript: { name: 'JavaScript', icon: '💻' },
+    earthFacts: { name: 'Earth Facts', icon: GlobeIcon },
+    javascript: { name: 'JavaScript', icon: CodeIcon },
   };
 
   const info = categoryInfo[category];
@@ -14,13 +15,13 @@ export default function Results({ score, total, coinsEarned, category, level, an
   return (
     <div className="results-container">
       <div className="results-header">
-        <h2>{info.icon} {info.name} - Level {level}</h2>
-        <div className="coin-badge">🪙 {coins}</div>
+        <h2><info.icon className="inline-icon" /> {info.name} - Level {level}</h2>
+        <div className="coin-badge"><CoinIcon className="inline-icon" /> {coins}</div>
       </div>
 
       <div className="results-card">
         <div className={`results-emoji ${isPass ? 'pass' : 'fail'}`}>
-          {isPass ? '🎉' : '💪'}
+          {isPass ? <TrophyIcon className="result-icon" /> : <XIcon className="result-icon" />}
         </div>
 
         <h3 className={`results-title ${isPass ? 'pass' : 'fail'}`}>
@@ -43,13 +44,13 @@ export default function Results({ score, total, coinsEarned, category, level, an
           </div>
           <div className="stat">
             <span className="stat-label">Earned</span>
-            <span className="stat-value coins">+{coinsEarned} 🪙</span>
+            <span className="stat-value coins"><CoinIcon className="inline-icon" /> +{coinsEarned}</span>
           </div>
         </div>
 
         {isPass && (
           <div className="achievement-badge">
-            🏆 Level {level} Completed!
+            <TrophyIcon className="inline-icon" /> Level {level} Completed!
           </div>
         )}
 
@@ -59,7 +60,7 @@ export default function Results({ score, total, coinsEarned, category, level, an
             {answeredQuestions.map((q, idx) => (
               <div key={idx} className={`review-item ${q.isCorrect ? 'correct' : 'incorrect'}`}>
                 <div className="review-icon">
-                  {q.isCorrect ? '✓' : '✗'}
+                  {q.isCorrect ? <CheckIcon className="inline-icon" /> : <XIcon className="inline-icon" />}
                 </div>
                 <div className="review-content">
                   <p className="review-question">{q.question}</p>

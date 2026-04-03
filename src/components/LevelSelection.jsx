@@ -1,18 +1,18 @@
 import React from 'react';
-import { levelConfig } from '../data/questions';
+import { BackIcon, CodeIcon, CoinIcon, GlobeIcon } from './Icons';
 
 export default function LevelSelection({ onSelectCategory, onBack, coins }) {
   const categories = [
-    { id: 'earthFacts', name: 'Earth Facts', icon: '🌍', color: '#00897b' },
-    { id: 'javascript', name: 'JavaScript', icon: '💻', color: '#1a73e8' },
+    { id: 'earthFacts', name: 'Earth Facts', icon: GlobeIcon, color: '#00897b' },
+    { id: 'javascript', name: 'JavaScript', icon: CodeIcon, color: '#1a73e8' },
   ];
 
   return (
     <div className="level-selection-container">
       <div className="selection-header">
-        <button className="btn-back" onClick={onBack}>← Back</button>
+        <button className="btn-back back-btn" onClick={onBack}><BackIcon className="inline-icon" /> Back</button>
         <h2>Select Category</h2>
-        <div className="coin-badge">🪙 {coins}</div>
+        <div className="coin-badge"><CoinIcon className="inline-icon" /> {coins}</div>
       </div>
 
       <div className="categories-grid">
@@ -22,7 +22,7 @@ export default function LevelSelection({ onSelectCategory, onBack, coins }) {
             className="category-card"
             style={{ borderTopColor: category.color }}
           >
-            <div className="category-icon">{category.icon}</div>
+            <div className="category-icon"><category.icon className="category-svg" /></div>
             <h3>{category.name}</h3>
             <p>5 Levels to Master</p>
             <button

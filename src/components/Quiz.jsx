@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { quizData, levelConfig } from '../data/questions';
 import { generateCorrectSound, generateIncorrectSound } from '../utils/soundGenerator';
+import { CheckIcon, CoinIcon, HintIcon, XIcon } from './Icons';
 
 export default function Quiz({ category, level, onFinish, coins: initialCoins }) {
   const categoryData = quizData[category];
   const levelKey = `level${level}`;
   const allQuestions = categoryData[levelKey];
-  
-  // Shuffle and select questions for this level
+
   const [questions, setQuestions] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -17,7 +17,6 @@ export default function Quiz({ category, level, onFinish, coins: initialCoins })
   const [coins, setCoins] = useState(initialCoins);
   const [hintUsed, setHintUsed] = useState(false);
   const [hintRevealed, setHintRevealed] = useState(false);
-  const [tempCoins, setTempCoins] = useState(initialCoins);
 
   const HINT_COST = 10;
 
@@ -25,12 +24,11 @@ export default function Quiz({ category, level, onFinish, coins: initialCoins })
     const shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
     const questionCount = levelConfig[level].questionCount;
     setQuestions(shuffled.slice(0, questionCount));
-  }, [category, level]);
+  }, [category, level, allQuestions]);
 
   const handleHint = () => {
     if (coins >= HINT_COST && !hintUsed) {
       setCoins(coins - HINT_COST);
-      setTempCoins(coins - HINT_COST);
       setHintUsed(true);
       setHintRevealed(true);
     }
@@ -42,28 +40,23 @@ export default function Quiz({ category, level, onFinish, coins: initialCoins })
     const isCorrect = answer === questions[currentIndex].answer;
     setAnswered(true);
     setCorrect(isCorrect);
-    
-    // Play sound effect
-    playSound(isCorrect ? 'correct' : 'incorrect');
-    
-    if (isCorrect) {
-      setScore(score + 1);
-    }
-    
-    setAnsweredQuestions([...answeredQuestions, {
-      question: questions[currentIndex].question,
-      userAnswer: answer,
-      correctAnswer: questions[currentIndex].answer,
-      isCorrect,
-    }]);
-  };
 
-  const playSound = (type) => {
-    if (type === 'correct') {
+    if (isCorrect) {
       generateCorrectSound();
+      setScore(score + 1);
     } else {
       generateIncorrectSound();
     }
+
+    setAnsweredQuestions([
+      ...answeredQuestions,
+      {
+        question: questions[currentIndex].question,
+        userAnswer: answer,
+        correctAnswer: questions[currentIndex].answer,
+        isCorrect,
+      },
+    ]);
   };
 
   const handleNext = () => {
@@ -94,7 +87,7 @@ export default function Quiz({ category, level, onFinish, coins: initialCoins })
           <span className="level-badge">Level {level}</span>
           <span className="score-display">Score: {score}/{questions.length}</span>
         </div>
-        <div className="coin-badge">🪙 {coins}</div>
+        <div className="coin-badge"><CoinIcon className="inline-icon" /> {coins}</div>
       </div>
 
       <div className="progress-bar">
@@ -117,7 +110,7 @@ export default function Quiz({ category, level, onFinish, coins: initialCoins })
             disabled={answered}
           >
             <span className="answer-label">True</span>
-            <span className="answer-icon">✓</span>
+            <CheckIcon className="answer-icon" />
           </button>
 
           <button
@@ -126,26 +119,29 @@ export default function Quiz({ category, level, onFinish, coins: initialCoins })
             disabled={answered}
           >
             <span className="answer-label">False</span>
-            <span className="answer-icon">✗</span>
+            <XIcon className="answer-icon" />
           </button>
         </div>
 
         {!answered && (
-          <button 
+          <button
             className={`hint-btn ${hintUsed ? 'disabled' : ''} ${coins >= HINT_COST ? 'active' : 'insufficient'}`}
             onClick={handleHint}
             disabled={hintUsed || coins < HINT_COST}
-            title={hintUsed ? 'Hint already used' : coins < HINT_COST ? `Need ${HINT_COST - coins} more coins` : `Use hint (-${HINT_COST} 🪙)`}
+            title={hintUsed ? 'Hint already used' : coins < HINT_COST ? `Need ${HINT_COST - coins} more coins` : `Use hint (-${HINT_COST} C)`}
           >
-            💡 {hintUsed ? 'Hint Used' : `Hint (${HINT_COST} 🪙)`}
+            <HintIcon className="inline-icon" />
+            {hintUsed ? 'Hint Used' : `Hint (${HINT_COST})`}
           </button>
         )}
 
         {hintRevealed && (
           <div className="hint-message">
-            <span className="hint-icon">💡</span>
-            <p>The correct answer is: <strong>{currentQuestion.answer ? 'True' : 'False'}</strong></p>
-            <p className="hint-cost">(-{HINT_COST} 🪙 deducted)</p>
+            <HintIcon className="hint-icon" />
+            <div>
+              <p>The correct answer is: <strong>{currentQuestion.answer ? 'True' : 'False'}</strong></p>
+              <p className="hint-cost">(-{HINT_COST} coins deducted)</p>
+            </div>
           </div>
         )}
 
@@ -153,12 +149,12 @@ export default function Quiz({ category, level, onFinish, coins: initialCoins })
           <div className={`answer-feedback ${correct ? 'correct' : 'incorrect'}`}>
             {correct ? (
               <>
-                <span className="feedback-icon">🎉</span>
+                <CheckIcon className="feedback-icon" />
                 <p>Correct! Well done!</p>
               </>
             ) : (
               <>
-                <span className="feedback-icon">😅</span>
+                <XIcon className="feedback-icon" />
                 <p>The correct answer is <strong>{currentQuestion.answer ? 'True' : 'False'}</strong></p>
               </>
             )}
@@ -166,7 +162,7 @@ export default function Quiz({ category, level, onFinish, coins: initialCoins })
         )}
 
         {answered && (
-          <button 
+          <button
             className="btn-primary"
             onClick={handleNext}
           >

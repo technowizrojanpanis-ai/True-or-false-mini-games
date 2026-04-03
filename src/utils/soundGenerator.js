@@ -9,7 +9,7 @@ export const generateCorrectSound = () => {
       // Fallback: generate beep sound if file not found
       generateCorrectBeep();
     });
-  } catch (err) {
+  } catch {
     generateCorrectBeep();
   }
 };
@@ -22,7 +22,7 @@ export const generateIncorrectSound = () => {
       // Fallback: generate beep sound if file not found
       generateIncorrectBeep();
     });
-  } catch (err) {
+  } catch {
     generateIncorrectBeep();
   }
 };
@@ -47,7 +47,7 @@ const generateCorrectBeep = () => {
     
     osc1.start(now);
     osc1.stop(now + duration);
-  } catch (err) {
+  } catch {
     console.log('Audio context not available');
   }
 };
@@ -86,7 +86,7 @@ const generateIncorrectBeep = () => {
     osc1.stop(now + duration / 2);
     osc2.start(now + duration / 2);
     osc2.stop(now + duration);
-  } catch (err) {
+  } catch {
     console.log('Audio context not available');
   }
 };

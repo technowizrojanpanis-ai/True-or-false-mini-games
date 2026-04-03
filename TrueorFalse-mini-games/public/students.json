@@ -1,0 +1,29 @@
+{
+  "students": [
+    {
+      "id": "s1",
+      "name": "Alex",
+      "section": "A1",
+      "games": {
+        "quiz-true-false": {
+          "level": 3,
+          "score": 150,
+          "coins": 30,
+          "completedAt": "2026-03-31T14:40:00Z"
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "name": "Jordan",
+      "section": "B2",
+      "games": {
+        "quiz-true-false": {
+          "level": 1,
+          "score": 50,
+          "coins": 5
+        }
+      }
+    }
+  ]
+}

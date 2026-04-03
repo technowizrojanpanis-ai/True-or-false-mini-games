@@ -1,30 +1,36 @@
 import React from 'react';
+import { CodeIcon, CoinIcon, GlobeIcon, LevelsIcon, QuizIcon, SparkIcon, TrophyIcon } from './Icons';
 
-export default function Home({ onStart, coins }) {
+export default function Home({ onStart, onDashboard, onSwitchPlayer, coins, playerName }) {
   return (
     <div className="home-container">
       <div className="game-header">
-        <h1 className="game-title">Quiz Master</h1>
+        <div>
+          <h1 className="game-title">Quiz Master</h1>
+          <p className="active-player">Player: {playerName}</p>
+        </div>
         <div className="coin-display">
-          <span className="coin-icon">🪙</span>
+          <CoinIcon className="coin-icon" />
           <span className="coin-amount">{coins}</span>
         </div>
       </div>
 
       <div className="home-content">
         <div className="logo-section">
-          <div className="game-icon">❓</div>
+          <div className="game-icon">
+            <QuizIcon className="hero-icon" />
+          </div>
           <h2 className="subtitle">True or False Challenge</h2>
         </div>
 
         <div className="info-cards">
           <div className="info-card">
-            <span className="info-icon">🌍</span>
+            <GlobeIcon className="info-icon" />
             <h3>Earth Facts</h3>
             <p>Test your knowledge about our amazing planet</p>
           </div>
           <div className="info-card">
-            <span className="info-icon">💻</span>
+            <CodeIcon className="info-icon" />
             <h3>JavaScript</h3>
             <p>Master programming concepts</p>
           </div>
@@ -32,21 +38,27 @@ export default function Home({ onStart, coins }) {
 
         <div className="features">
           <div className="feature">
-            <span className="feature-emoji">📈</span>
+            <LevelsIcon className="feature-emoji" />
             <p>5 Challenging Levels</p>
           </div>
           <div className="feature">
-            <span className="feature-emoji">🏆</span>
+            <TrophyIcon className="feature-emoji" />
             <p>Earn Coins & Rewards</p>
           </div>
           <div className="feature">
-            <span className="feature-emoji">⚡</span>
+            <SparkIcon className="feature-emoji" />
             <p>Smooth Animations</p>
           </div>
         </div>
 
         <button className="btn-primary" onClick={onStart}>
           Start Playing
+        </button>
+        <button className="btn-secondary" onClick={onDashboard}>
+          View Dashboard
+        </button>
+        <button className="btn-back switch-player-btn" onClick={onSwitchPlayer}>
+          Switch Player
         </button>
       </div>
     </div>
